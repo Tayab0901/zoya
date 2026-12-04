@@ -3,171 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Happy Anniversary, Meri Jaan</title>
+<title>Happy Anniversary, Zoya</title>
+<meta property="og:title" content="Zoya, tumhare liye ek surprise ❤">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tender, quiet, intimate — a love letter read at night
-   IDEA: a sealed envelope with a gold wax seal that opens into a handwritten letter
-   PICTURE: the envelope itself, then the letter, with soft hearts rising like lanterns
+/* VOICE: tender, intimate, a little playful — a love story told at night
+   IDEA: a sealed love letter that unfolds into a year of memories, a question, and a heart made of photos
+   PICTURE: envelope, developing polaroids, scratch-card reveal, photo-mosaic heart with fireworks
    COLOUR and TYPE: deep wine night, rose, warm gold; Great Vibes script + Cormorant Garamond
-   LAYOUT: one centred object per screen — envelope, letter, reasons, finale */
-:root{color-scheme:dark;--bg:#2a0915;--bg2:#4a1026;--rose:#e9a3b8;--gold:#e0b65c;--paper:#fff7f1;--ink:#4a1426;--soft:#f6dbe3}
+   LAYOUT: one centred moment per screen, revealed in sequence */
+:root{color-scheme:dark;--bg:#22060f;--bg2:#4a1026;--rose:#eea7bc;--gold:#e6bd63;--paper:#fff7f1;--ink:#4a1426;--soft:#f8e1e8}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at 50% 20%,var(--bg2),var(--bg) 70%) fixed;color:var(--soft);font:18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse at 50% 15%,var(--bg2),var(--bg) 72%) fixed;color:var(--soft);font:18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 main{position:relative;z-index:1}
-.screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 18px;text-align:center}
+.screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 18px;text-align:center;animation:fadeIn .9s ease both}
 .hide{display:none!important}
 .script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.btn{margin-top:30px;font:600 18px "Cormorant Garamond",serif;color:var(--bg);background:linear-gradient(135deg,#f3d58f,var(--gold));border:0;border-radius:999px;padding:13px 32px;min-height:50px;cursor:pointer;box-shadow:0 8px 28px rgba(230,189,99,.35);transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,button:focus-visible{outline:2px solid var(--soft);outline-offset:4px}
+#mute{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(230,189,99,.5);background:rgba(34,6,15,.6);color:var(--gold);font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
+<button id="mute" class="hide" aria-label="Music band ya chalu karo">&#9835;</button>
 <main>
 
 <style>
-#intro h1{font-size:clamp(40px,11vw,64px);color:var(--rose);margin:0 0 6px;text-shadow:0 0 24px rgba(233,163,184,.35)}
-#intro p{margin:0 0 34px;font-style:italic;opacity:.85}
-.env{width:min(330px,82vw);aspect-ratio:3/2;position:relative;perspective:1000px;cursor:pointer;border:0;background:none;padding:0;animation:float 3.4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-.env:focus-visible{outline:2px solid var(--gold);outline-offset:10px;border-radius:8px}
-.back,.pocket,.flap,.peek{position:absolute}
-.back{inset:0;background:#b8445f;border-radius:8px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
-.peek{left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:4px;z-index:2;transition:transform .9s .55s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center;color:var(--ink)}
-.peek span{font-family:"Great Vibes",cursive;font-size:30px;opacity:.8}
-.pocket{inset:0;background:linear-gradient(160deg,#d35f7c,#b13f5c);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:8px;z-index:3}
-.flap{left:0;right:0;top:0;height:62%;background:linear-gradient(#c24d6a,#a8384f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:4}
-.seal{position:absolute;left:50%;top:60%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d48a,var(--gold) 45%,#9c7222);z-index:5;display:grid;place-items:center;color:#6b1a2e;font-size:28px;box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 0 0 4px rgba(156,114,34,.5);transition:opacity .3s,transform .3s}
-.env.open{animation:none}
-.env.open .flap{transform:rotateX(180deg);z-index:1}
-.env.open .seal{opacity:0;transform:scale(1.6)}
-.env.open .peek{transform:translateY(-58%)}
-.tap{margin-top:30px;font-size:15px;letter-spacing:.02em;opacity:.7;animation:blink 2s infinite}
-@keyframes blink{50%{opacity:.3}}
+#intro .lines{min-height:9em;display:flex;flex-direction:column;justify-content:center;gap:10px}
+#intro .ln{font-size:clamp(22px,6vw,30px);font-style:italic;opacity:0;transition:opacity 1.2s}
+#intro .ln.on{opacity:1}
+#intro .ln.big{font-family:"Great Vibes",cursive;font-style:normal;font-size:clamp(52px,15vw,84px);color:var(--rose);text-shadow:0 0 30px rgba(238,167,188,.45)}
+#intro .btn{opacity:0;transition:opacity 1s}
+#intro .btn.on{opacity:1}
+#intro small{display:block;margin-top:14px;opacity:.55;font-size:14px}
 </style>
 <section class="screen" id="intro">
-  <h1 class="script">Zoya, meri jaan</h1>
-  <p>Tumhare liye ek chhota sa khat…</p>
+  <div class="lines">
+    <div class="ln big">Zoya</div>
+    <div class="ln">ek saal pehle, aaj hi ke din…</div>
+    <div class="ln">meri zindagi ki sab se khoobsurat kahani shuru hui.</div>
+    <div class="ln">Tumhare liye kuch banaya hai.</div>
+  </div>
+  <button class="btn" id="start">Dekho &#9829;</button>
+  <small>Awaaz on rakhna, music bhi hai</small>
+</section>
+
+<style>
+#envS h1{font-size:clamp(40px,11vw,62px);color:var(--rose);margin:0 0 30px}
+.env{width:min(330px,82vw);aspect-ratio:3/2;position:relative;perspective:1000px;cursor:pointer;border:0;background:none;padding:0;animation:float 3.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.back,.pocket,.flap,.peek{position:absolute}
+.back{inset:0;background:#b8445f;border-radius:8px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.peek{left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:4px;z-index:2;transition:transform .9s .55s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center;color:var(--ink);font-family:"Great Vibes",cursive;font-size:30px}
+.pocket{inset:0;background:linear-gradient(160deg,#d35f7c,#b13f5c);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:8px;z-index:3}
+.flap{left:0;right:0;top:0;height:62%;background:linear-gradient(#c24d6a,#a8384f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:4}
+.seal{position:absolute;left:50%;top:60%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6dc98,var(--gold) 45%,#9c7222);z-index:5;display:grid;place-items:center;color:#6b1a2e;font:600 22px "Great Vibes",cursive;box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 0 0 4px rgba(156,114,34,.5);transition:opacity .3s,transform .3s;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(230,189,99,.18),inset 0 0 0 4px rgba(156,114,34,.5)}}
+.env.open{animation:none}.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0;transform:scale(1.6)}.env.open .peek{transform:translateY(-58%)}
+.tap{margin-top:30px;font-size:16px;opacity:.7;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+</style>
+<section class="screen hide" id="envS">
+  <h1 class="script">Ek khat, sirf tumhare liye</h1>
   <button class="env" id="env" aria-label="Khat kholo">
-    <div class="back"></div>
-    <div class="peek"><span>for you</span></div>
-    <div class="pocket"></div>
-    <div class="flap"></div>
-    <div class="seal">&#9829;</div>
+    <div class="back"></div><div class="peek">Zoya</div><div class="pocket"></div><div class="flap"></div><div class="seal">Z&amp;T</div>
   </button>
   <div class="tap">Seal ko tap karo</div>
 </section>
 
 <style>
-#letter .paper{width:min(560px,100%);background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(28px,7vw,52px) clamp(22px,6vw,48px);text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.5);position:relative;animation:rise 1s ease both;background-image:repeating-linear-gradient(transparent 0 33px,rgba(74,20,38,.07) 33px 34px)}
-#letter .paper::before{content:"";position:absolute;inset:10px;border:1px solid rgba(224,182,92,.55);border-radius:3px;pointer-events:none}
-#letter h2{font-size:clamp(44px,12vw,68px);text-align:center;color:#a8384f;margin:0 0 18px}
-#letter p{margin:0 0 16px;font-size:clamp(18px,4.6vw,21px);line-height:1.62}
-#letter .sign{text-align:right;margin-top:26px;font-style:italic}
-#letter .sign b{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-size:40px;color:#a8384f;font-style:normal;line-height:1.1}
-.next{margin-top:30px;font:600 17px "Cormorant Garamond",serif;color:var(--bg);background:var(--gold);border:0;border-radius:999px;padding:13px 30px;min-height:48px;cursor:pointer;box-shadow:0 8px 24px rgba(224,182,92,.3)}
-.next:focus-visible{outline:2px solid var(--soft);outline-offset:4px}
+#letter .paper{width:min(560px,100%);background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(28px,7vw,52px) clamp(22px,6vw,48px);text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.55);position:relative;animation:rise 1s ease both;background-image:repeating-linear-gradient(transparent 0 33px,rgba(74,20,38,.07) 33px 34px)}
+#letter .paper::before{content:"";position:absolute;inset:10px;border:1px solid rgba(230,189,99,.6);border-radius:3px;pointer-events:none}
+#letter h2{font-size:clamp(44px,12vw,68px);text-align:center;color:#a8384f;margin:0 0 4px}
+#letter .first{text-align:center;font-style:italic;color:#9c7222;margin:0 0 22px;font-size:19px}
+#letter .p{margin:0 0 16px;font-size:clamp(18px,4.6vw,21px);line-height:1.62;opacity:0;transform:translateY(10px);transition:opacity 1s,transform 1s}
+#letter .p.on{opacity:1;transform:none}
+#letter .sign{text-align:right;margin-top:24px;font-style:italic}
+#letter .sign b{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-size:42px;color:#a8384f;font-style:normal;line-height:1.1}
 </style>
 <section class="screen hide" id="letter">
   <div class="paper">
     <h2 class="script">Happy Anniversary</h2>
-    <p class="first">Pehli saalgirah mubarak ho</p>
-    <p>Meri Zoya,</p>
-    <p>Aaj ka din sirf calendar ki ek tareekh nahi — ye wo din hai jab meri zindagi ko uska sab se khoobsurat matlab mila.</p>
-    <p>Tumhari muskurahat meri subah hai, tumhari baatein mera sukoon, aur tumhara saath meri wo dua hai jo Allah ne qabool kar li.</p>
-    <p>Sirf ek saal — magar is ek saal mein tum ne mujhe itna kuch de diya jo poori zindagi mein nahi mila tha. Aur phir hamari chhoti si jaan ne is ghar ko mukammal kar diya.</p>
-    <p>Waqt guzarta ja raha hai, magar meri mohabbat kam nahi hoti — har din pehle se zyada gehri ho jati hai.</p>
-    <p>Shukriya, mera hone ke liye.</p>
-    <div class="sign">Hamesha sirf tumhara,<b>Tayyab</b></div>
+    <p class="first">Pehli saalgirah mubarak ho, meri jaan</p>
+    <p class="p">Meri Zoya,</p>
+    <p class="p">Aaj ka din sirf calendar ki ek tareekh nahi — ye wo din hai jab meri zindagi ko uska sab se khoobsurat matlab mila.</p>
+    <p class="p">Tumhari muskurahat meri subah hai, tumhari baatein mera sukoon, aur tumhara saath meri wo dua hai jo Allah ne qabool kar li.</p>
+    <p class="p">Sirf ek saal — magar is ek saal mein tum ne mujhe itna kuch de diya jo poori zindagi mein nahi mila tha. Tum ne mera ghar sajaya, mera khayal rakha, aur phir hamari chhoti si jaan ko is duniya mein laa kar hamara ghar mukammal kar diya.</p>
+    <p class="p">Main hamesha lafzon mein keh nahi pata, magar har din, har lamha — mujhe tum se pehle se zyada mohabbat hoti hai.</p>
+    <p class="p">Shukriya, mera hone ke liye.</p>
+    <div class="sign p">Hamesha sirf tumhara,<b>Tayyab</b></div>
   </div>
-  <button class="next" data-go="story">Hamari kahani dekho &rarr;</button>
+  <button class="btn hide" id="toStory" data-go="story">Hamari kahani dekho &rarr;</button>
 </section>
 
 <style>
-#letter .first{text-align:center;font-style:italic;color:#9c7222;margin:-10px 0 22px;font-size:19px}
 #story{padding-inline:0}
-#story h2{font-size:clamp(40px,11vw,60px);color:var(--rose);margin:0 0 4px}
-#story .sub{margin:0 0 6px;opacity:.8;font-style:italic;padding:0 18px}
-.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;max-width:1000px;padding:26px calc(50% - min(150px,39vw)) 30px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#story h2,#reasons h2,#scratch h2,#ask h2{font-size:clamp(40px,11vw,60px);color:var(--rose);margin:0 0 4px}
+.sub{margin:0 0 6px;opacity:.8;font-style:italic;padding:0 18px}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;max-width:1000px;padding:26px calc(50% - min(150px,39vw)) 30px;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.pol{flex:none;width:min(300px,78vw);scroll-snap-align:center;margin:0;background:#fffaf5;padding:12px 12px 14px;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(var(--r));transition:transform .4s}
-.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px;background:#e9d6dc}
-.pol figcaption{color:var(--ink);font-style:italic;font-size:19px;line-height:1.35;margin-top:11px;min-height:52px;display:grid;place-items:center;text-align:center}
-.pol.special{background:linear-gradient(#fff6e3,#fffaf5);box-shadow:0 0 0 2px var(--gold),0 18px 40px rgba(0,0,0,.45)}
+.pol{flex:none;width:min(300px,78vw);scroll-snap-align:center;margin:0;background:#fffaf5;padding:12px 12px 14px;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(var(--r))}
+.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:2px;background:#e9d6dc;filter:sepia(.9) blur(4px) brightness(1.25);transition:filter 1.8s ease}
+.pol.seen img{filter:none}
+.pol figcaption{color:var(--ink);font-style:italic;font-size:19px;line-height:1.35;margin-top:11px;min-height:52px;display:grid;place-items:center}
 .gnav{display:flex;align-items:center;gap:18px}
-.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(233,163,184,.5);background:rgba(255,255,255,.06);color:var(--soft);font-size:22px;cursor:pointer}
-.gnav button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(238,167,188,.5);background:rgba(255,255,255,.06);color:var(--soft);font-size:22px;cursor:pointer}
 .gnav span{font-size:16px;opacity:.75;min-width:54px}
 </style>
 <section class="screen hide" id="story">
-  <h2 class="script">Hamari kahani</h2>
+  <h2 class="script">Hamara pehla saal</h2>
   <p class="sub">Har tasveer ek yaad — swipe karo</p>
   <div class="track" id="track"></div>
-  <div class="gnav"><button id="prev" aria-label="Pichli tasveer">&lsaquo;</button><span id="gcount">1 / 8</span><button id="nxt" aria-label="Agli tasveer">&rsaquo;</button></div>
-  <button class="next" data-go="reasons">Aur bhi kuch hai &rarr;</button>
+  <div class="gnav"><button id="prev" aria-label="Pichli tasveer">&lsaquo;</button><span id="gcount">1 / 7</span><button id="nxt" aria-label="Agli tasveer">&rsaquo;</button></div>
+  <button class="btn" data-go="reasons">Aage chalo &rarr;</button>
 </section>
 
 <style>
-#reasons h2{font-size:clamp(40px,11vw,60px);color:var(--rose);margin:0 0 8px}
-#reasons .sub{margin:0 0 28px;opacity:.8;font-style:italic}
-.card{width:min(420px,100%);min-height:230px;border-radius:18px;background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(233,163,184,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 26px;cursor:pointer;color:var(--soft);font:inherit;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.card:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.card{width:min(420px,100%);min-height:230px;border-radius:18px;margin-top:22px;background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(238,167,188,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 26px;cursor:pointer;color:var(--soft);font:inherit;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .card .n{font-family:"Great Vibes",cursive;font-size:46px;color:var(--gold);line-height:1}
 .card .t{font-size:clamp(22px,6vw,27px);line-height:1.4;margin-top:10px;animation:rise .6s ease both}
 .dots{display:flex;gap:9px;margin-top:22px}
-.dots i{width:9px;height:9px;border-radius:50%;background:rgba(233,163,184,.3);transition:background .3s}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(238,167,188,.3);transition:background .3s}
 .dots i.on{background:var(--rose)}
 .hint{font-size:15px;opacity:.6;margin-top:14px}
 </style>
 <section class="screen hide" id="reasons">
   <h2 class="script">Kyun tum?</h2>
   <p class="sub">Kuch wajahein, jo lafzon mein poori nahi aatin</p>
-  <button class="card" id="card" aria-live="polite"><span class="n" id="cn"></span><span class="t" id="ct"></span></button>
+  <button class="card" id="card"><span class="n" id="cn"></span><span class="t" id="ct"></span></button>
   <div class="dots" id="dots"></div>
   <div class="hint" id="hint">Card ko tap karo</div>
-  <button class="next hide" id="toEnd" data-go="finale">Aakhri baat &rarr;</button>
+  <button class="btn hide" id="toScratch" data-go="scratch">Ek khaas tohfa &rarr;</button>
 </section>
 
 <style>
-#finale .heart{width:min(220px,55vw);aspect-ratio:1;animation:beat 1.3s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(233,163,184,.55))}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
-#finale h2{font-size:clamp(46px,13vw,76px);color:var(--rose);margin:18px 0 4px;text-shadow:0 0 30px rgba(233,163,184,.4)}
-#finale p{margin:0;font-size:clamp(19px,5vw,23px);max-width:30ch;font-style:italic}
+.scr{position:relative;width:min(320px,82vw);aspect-ratio:9/13;margin-top:24px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px var(--gold),0 24px 60px rgba(0,0,0,.5);touch-action:none}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scr .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 16px 16px;background:linear-gradient(transparent,rgba(34,6,15,.85));font-size:clamp(20px,5.4vw,24px);font-style:italic;line-height:1.35}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1s;cursor:grab}
+</style>
+<section class="screen hide" id="scratch">
+  <h2 class="script">Ek khaas tohfa</h2>
+  <p class="sub">Ungli se is card ko scratch karo</p>
+  <div class="scr" id="scr">
+    <img src="photos/8.jpg" alt="" loading="lazy">
+    <div class="cap">Aur Allah ne hamein hamari sab se pyari dua de di — hamari chhoti si jaan</div>
+    <canvas id="sc"></canvas>
+  </div>
+  <button class="btn hide" id="toAsk" data-go="ask">Ek sawaal hai &rarr;</button>
+</section>
+
+<style>
+#ask .q{font-size:clamp(24px,6.4vw,32px);line-height:1.35;max-width:22ch;margin:14px 0 0}
+.arena{position:relative;width:min(420px,100%);height:180px;margin-top:22px}
+#yes,#no{position:absolute;top:50%;transform:translateY(-50%);margin:0}
+#yes{left:12%;font-size:20px;padding:14px 38px;z-index:2}
+#no{right:12%;background:rgba(255,255,255,.1);color:var(--soft);box-shadow:none;border:1px solid rgba(238,167,188,.4);transition:left .25s,top .25s,right .25s}
+#askMsg{min-height:1.6em;font-style:italic;opacity:.8}
+</style>
+<section class="screen hide" id="ask">
+  <h2 class="script">Zoya…</h2>
+  <p class="q">Kya tum har saal, har janam — yun hi mera haath thaame rahogi?</p>
+  <div class="arena" id="arena">
+    <button class="btn" id="yes">Haan &#9829;</button>
+    <button class="btn" id="no">Nahi</button>
+  </div>
+  <div id="askMsg"></div>
+</section>
+
+<style>
+.mosaic{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;width:min(360px,88vw);margin:6px 0 4px}
+.mosaic i{aspect-ratio:1;border-radius:4px;background-size:cover;background-position:center 30%;opacity:0;transform:scale(.2);transition:opacity .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.mosaic i.on{opacity:1;transform:none}
+.mosaic b{aspect-ratio:1}
+.mosaic.beat{animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.06)}30%{transform:scale(1)}45%{transform:scale(1.04)}}
+#finale h2{font-size:clamp(46px,13vw,78px);color:var(--rose);margin:16px 0 2px;text-shadow:0 0 30px rgba(238,167,188,.45)}
 #finale .since{font-size:16px;opacity:.75;margin:2px 0 14px}
-.count{display:flex;gap:10px;margin:0 0 22px;flex-wrap:wrap;justify-content:center}
-.count div{width:74px;padding:10px 0 8px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(224,182,92,.4)}
+.count{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap;justify-content:center}
+.count div{width:74px;padding:10px 0 8px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(230,189,99,.4)}
 .count b{display:block;font-size:28px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
 .count span{font-size:14px;opacity:.8}
-#finale .again{margin-top:30px;background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+#finale p{margin:0;font-size:clamp(19px,5vw,23px);max-width:30ch;font-style:italic}
+#again{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
 </style>
 <section class="screen hide" id="finale">
-  <svg class="heart" viewBox="0 0 100 100" aria-hidden="true">
-    <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b6c7"/><stop offset="1" stop-color="#b8445f"/></linearGradient></defs>
-    <path d="M50 88 C20 66 6 50 6 32 C6 18 17 8 30 8 C39 8 46 13 50 21 C54 13 61 8 70 8 C83 8 94 18 94 32 C94 50 80 66 50 88Z" fill="url(#hg)"/>
-    <path d="M28 20 C20 22 16 29 17 36" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </svg>
+  <div class="mosaic" id="mosaic"></div>
   <h2 class="script">I Love You, Zoya</h2>
-  <div class="since">5 December 2025 se saath — aur ginti abhi jaari hai</div>
-  <div class="count" aria-live="off"><div><b id="cd">0</b><span>din</span></div><div><b id="ch">0</b><span>ghante</span></div><div><b id="cm">0</b><span>minute</span></div><div><b id="cs">0</b><span>second</span></div></div>
+  <div class="since">5 December 2025 se saath — aur ginti hamesha jaari rahegi</div>
+  <div class="count"><div><b id="cd">0</b><span>din</span></div><div><b id="ch">0</b><span>ghante</span></div><div><b id="cm">0</b><span>minute</span></div><div><b id="cs">0</b><span>second</span></div></div>
   <p>Is safar ka har agla saal bhi tumhare saath — yahi meri sab se bari khwahish hai.</p>
-  <button class="next again" id="again">Shuru se dekho</button>
+  <button class="btn" id="again">Shuru se dekho</button>
 </section>
 
 </main>
 <script>
 {
-const reasons=[
-  "Tumhari hansi — jo is ghar ko ghar banati hai.",
-  "Tumhara sabr, tab bhi jab main mushkil ho jata hoon.",
-  "Wo chhoti chhoti baatein jo sirf tum yaad rakhti ho.",
-  "Tumhare saath khamoshi bhi baat-cheet lagti hai.",
-  "Tum meri dua bhi ho, aur uska jawab bhi.",
-  "Aur sab se bari wajah — kyun ke tum, tum ho."
-];
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const photos=[
   ["Wo lamha, jab tum ghoomi aur meri duniya badal gayi","50% 40%"],
   ["Jis din tumhara naam mere naam se jura","50% 55%"],
@@ -175,58 +217,146 @@ const photos=[
   ["Tumhari aankhon mein mera sukoon","50% 30%"],
   ["Har rang tum par jachta hai","50% 30%"],
   ["Mera fakhr — tum","50% 25%"],
-  ["Har mehfil ki raunaq, meri Zoya","50% 35%"],
-  ["Aur phir Allah ne hamein hamari sab se pyari dua de di","50% 35%"]
+  ["Har mehfil ki raunaq, meri Zoya","50% 35%"]
 ];
-const $=id=>document.getElementById(id);
-const rots=[-2.5,1.8,-1.2,2.4,-2,1.4,-1.6,0];
-$('track').innerHTML=photos.map((p,i)=>`<figure class="pol${i===photos.length-1?' special':''}" style="--r:${rots[i]}deg"><img src="photos/${i+1}.jpg" alt="" loading="${i<2?'eager':'lazy'}" style="object-position:${p[1]}"><figcaption>${p[0]}</figcaption></figure>`).join('');
-const pols=[...$('track').children];let gi=0;
-function goPhoto(i){gi=Math.max(0,Math.min(pols.length-1,i));pols[gi].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}
-$('prev').addEventListener('click',()=>goPhoto(gi-1));
-$('nxt').addEventListener('click',()=>goPhoto(gi+1));
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){gi=pols.indexOf(e.target);$('gcount').textContent=`${gi+1} / ${pols.length}`;}},{root:$('track'),threshold:[.6]});
-pols.forEach(p=>io.observe(p));
-addEventListener('keydown',e=>{if($('story').classList.contains('hide'))return;if(e.key==='ArrowRight')goPhoto(gi+1);if(e.key==='ArrowLeft')goPhoto(gi-1);});
-const wed=new Date(2025,11,5,0,0,0);
-function tick(){let s=Math.max(0,Math.floor((Date.now()-wed)/1000));
-  $('cd').textContent=Math.floor(s/86400);s%=86400;$('ch').textContent=Math.floor(s/3600);s%=3600;$('cm').textContent=Math.floor(s/60);$('cs').textContent=s%60;}
-tick();setInterval(tick,1000);
+const reasons=[
+  "Tumhari hansi — jo is ghar ko ghar banati hai.",
+  "Tumhara sabr, tab bhi jab main mushkil ho jata hoon.",
+  "Wo chhoti chhoti baatein jo sirf tum yaad rakhti ho.",
+  "Tumhare saath khamoshi bhi baat-cheet lagti hai.",
+  "Tum ek behtareen maa ho — main roz dekhta hoon.",
+  "Tum meri dua bhi ho, aur uska jawab bhi.",
+  "Aur sab se bari wajah — kyun ke tum, tum ho."
+];
+
+/* sky: stars, hearts, petals, fireworks */
 const cv=$('sky'),cx=cv.getContext('2d');
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W,H,dpr,hearts=[],stars=[];
-function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-  stars=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6}));}
+let W,H,stars=[],parts=[],sparks=[];
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:Math.round(W*H/8000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6}));}
 const ro=new ResizeObserver(size);ro.observe(document.body);size();
-function addHeart(x,y,burst){hearts.push({x:x??Math.random()*W,y:y??H+20,s:burst?8+Math.random()*14:6+Math.random()*12,
-  vx:burst?(Math.random()-.5)*6:(Math.random()-.5)*.4,vy:burst?-(2+Math.random()*5):-(.4+Math.random()*.9),
-  a:burst?1:.25+Math.random()*.45,w:Math.random()*6,c:Math.random()<.75?'233,163,184':'224,182,92',burst});}
+const COLS=['238,167,188','230,189,99','255,214,224'];
+function add(x,y,burst,kind){parts.push({x:x??Math.random()*W,y:y??(kind==='petal'?-20:H+20),s:burst?8+Math.random()*14:6+Math.random()*12,
+  vx:burst?(Math.random()-.5)*7:(Math.random()-.5)*.5,vy:burst?-(2+Math.random()*6):(kind==='petal'?.6+Math.random()*.8:-(.4+Math.random()*.9)),
+  a:burst?1:.3+Math.random()*.45,w:Math.random()*6,rot:Math.random()*6,c:COLS[Math.floor(Math.random()*3)],burst,kind:kind||'heart'});}
 function heart(x,y,s){cx.beginPath();cx.moveTo(x,y+s*.3);cx.bezierCurveTo(x,y,x-s*.5,y-s*.1,x-s*.5,y+s*.25);cx.bezierCurveTo(x-s*.5,y+s*.55,x,y+s*.75,x,y+s);cx.bezierCurveTo(x,y+s*.75,x+s*.5,y+s*.55,x+s*.5,y+s*.25);cx.bezierCurveTo(x+s*.5,y-s*.1,x,y,x,y+s*.3);cx.fill();}
-let t=0;
+function firework(x,y){const c=COLS[Math.floor(Math.random()*3)];for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*4.5;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:1,c});}}
+let t=0,fwOn=false;
 function frame(){t+=.016;cx.clearRect(0,0,W,H);
-  for(const s of stars){cx.fillStyle=`rgba(255,235,240,${.25+.35*Math.sin(t*1.5+s.p)**2})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();}
-  if(Math.random()<.06&&hearts.length<60)addHeart();
-  hearts=hearts.filter(h=>h.y>-40&&h.a>.02);
-  for(const h of hearts){h.x+=h.vx+Math.sin(t+h.w)*.3;h.y+=h.vy;if(h.burst){h.vy+=.06;h.vx*=.99;h.a-=.008;}
-    cx.fillStyle=`rgba(${h.c},${h.a})`;heart(h.x,h.y,h.s);}
+  for(const s of stars){cx.fillStyle=`rgba(255,235,240,${.2+.4*Math.sin(t*1.5+s.p)**2})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();}
+  if(Math.random()<.05&&parts.length<70)add(null,null,false,Math.random()<.4?'petal':'heart');
+  if(fwOn&&Math.random()<.035)firework(W*(.15+Math.random()*.7),H*(.1+Math.random()*.35));
+  parts=parts.filter(p=>p.y>-40&&p.y<H+40&&p.a>.02);
+  for(const p of parts){p.x+=p.vx+Math.sin(t+p.w)*.35;p.y+=p.vy;p.rot+=.02;if(p.burst){p.vy+=.07;p.vx*=.99;p.a-=.008;}
+    cx.fillStyle=`rgba(${p.c},${p.a})`;
+    if(p.kind==='petal'){cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=`rgba(200,60,90,${p.a})`;cx.beginPath();cx.ellipse(0,0,p.s*.35,p.s*.6,0,0,7);cx.fill();cx.restore();}
+    else heart(p.x,p.y,p.s);}
+  sparks=sparks.filter(s=>s.a>.03);
+  for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.05;s.vx*=.985;s.a-=.012;cx.fillStyle=`rgba(${s.c},${s.a})`;cx.beginPath();cx.arc(s.x,s.y,2,0,7);cx.fill();}
   if(!still)requestAnimationFrame(frame);}
 frame();
-function burst(n){const r=$('env').getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;for(let i=0;i<n;i++)addHeart(x,y,true);if(still)frame();}
-function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.add('hide');$(id).classList.remove('hide');scrollTo(0,0);}
+function burstAt(el,n){const r=el.getBoundingClientRect();for(let i=0;i<n;i++)add(r.left+r.width/2,r.top+r.height/2,true);if(still)frame();}
+
+/* music box, played live with Web Audio */
+let ac,master,playing=false,timer;
+const N=f=>440*2**((f-69)/12);
+const prog=[[60,64,67,72,76],[57,60,64,69,72],[53,57,60,65,69],[55,59,62,67,74],[60,64,67,72,79],[57,60,64,69,76],[53,57,65,69,72],[55,62,67,71,74]];
+const pat=[0,2,3,4,3,2,1,2];
+function pluck(f,at,vol){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2.01;
+  const g2=ac.createGain();g2.gain.value=.18;o2.connect(g2).connect(g);o.connect(g);g.connect(master);
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+2.2);
+  o.start(at);o2.start(at);o.stop(at+2.3);o2.stop(at+2.3);}
+let step=0,next=0;const BEAT=.36;
+function sched(){while(next<ac.currentTime+.6){const ch=prog[Math.floor(step/8)%prog.length],i=step%8;
+  pluck(N(ch[pat[i]]),next,i===0?.22:.13);if(i===0)pluck(N(ch[0]-12),next,.16);if(i===0||i===4)pluck(N(ch[4]+12),next+BEAT*.5,.07);
+  step++;next+=BEAT;}}
+function startMusic(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  if(!master){master=ac.createGain();master.gain.value=.5;const dl=ac.createDelay();dl.delayTime.value=.27;const fb=ac.createGain();fb.gain.value=.28;master.connect(ac.destination);master.connect(dl);dl.connect(fb).connect(dl);dl.connect(ac.destination);}
+  ac.resume();next=ac.currentTime+.1;timer=setInterval(sched,150);playing=true;$('mute').classList.remove('hide');$('mute').style.opacity=1;}catch(e){}}
+$('mute').addEventListener('click',()=>{if(!ac)return;if(playing){clearInterval(timer);master.gain.value=0;playing=false;$('mute').style.opacity=.45;}
+  else{master.gain.value=.5;next=ac.currentTime+.1;timer=setInterval(sched,150);playing=true;$('mute').style.opacity=1;}});
+
+/* screens */
+function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.add('hide');$(id).classList.remove('hide');scrollTo(0,0);
+  if(id==='letter')revealLetter();if(id==='reasons'&&idx<0)nextReason();if(id==='scratch')initScratch();if(id==='story')setTimeout(()=>pols[0].classList.add('seen'),300);}
+for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>show(b.dataset.go));
+
+/* intro typewriter-style reveal */
+const lns=[...document.querySelectorAll('#intro .ln')];
+lns.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),still?0:600+i*1700));
+setTimeout(()=>$('start').classList.add('on'),still?0:600+lns.length*1700);
+$('start').addEventListener('click',()=>{startMusic();show('envS');});
+
+/* envelope */
 let opened=false;
-$('env').addEventListener('click',()=>{if(opened)return;opened=true;$('env').classList.add('open');burst(70);
-  setTimeout(()=>show('letter'),still?200:1700);});
-let idx=-1;
-$('dots').innerHTML=reasons.map(()=>'<i></i>').join('');
-function nextReason(){if(idx>=reasons.length-1)return;idx++;$('cn').textContent=idx+1;const tEl=$('ct');tEl.textContent=reasons[idx];
-  tEl.style.animation='none';void tEl.offsetWidth;tEl.style.animation='';
+$('env').addEventListener('click',()=>{if(opened)return;opened=true;$('env').classList.add('open');burstAt($('env'),80);setTimeout(()=>show('letter'),still?200:1700);});
+
+/* letter paragraphs appear one by one */
+let lt=[];
+function revealLetter(){lt.forEach(clearTimeout);const ps=[...document.querySelectorAll('#letter .p')];ps.forEach(p=>p.classList.remove('on'));$('toStory').classList.add('hide');
+  ps.forEach((p,i)=>lt.push(setTimeout(()=>p.classList.add('on'),still?0:700+i*1500)));
+  lt.push(setTimeout(()=>$('toStory').classList.remove('hide'),still?0:700+ps.length*1500));}
+
+/* polaroids develop when centred */
+const rots=[-2.5,1.8,-1.2,2.4,-2,1.4,-1.6];
+$('track').innerHTML=photos.map((p,i)=>`<figure class="pol" style="--r:${rots[i]}deg"><img src="photos/${i+1}.jpg" alt="" loading="${i<2?'eager':'lazy'}" style="object-position:${p[1]}"><figcaption>${p[0]}</figcaption></figure>`).join('');
+const pols=[...$('track').children];let gi=0;
+function goPhoto(i){gi=Math.max(0,Math.min(pols.length-1,i));pols[gi].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}
+$('prev').addEventListener('click',()=>goPhoto(gi-1));$('nxt').addEventListener('click',()=>goPhoto(gi+1));
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){gi=pols.indexOf(e.target);e.target.classList.add('seen');$('gcount').textContent=`${gi+1} / ${pols.length}`;}},{root:$('track'),threshold:[.6]});
+pols.forEach(p=>io.observe(p));
+addEventListener('keydown',e=>{if($('story').classList.contains('hide'))return;if(e.key==='ArrowRight')goPhoto(gi+1);if(e.key==='ArrowLeft')goPhoto(gi-1);});
+
+/* reasons */
+let idx=-1;$('dots').innerHTML=reasons.map(()=>'<i></i>').join('');
+function nextReason(){if(idx>=reasons.length-1)return;idx++;$('cn').textContent=idx+1;const el=$('ct');el.textContent=reasons[idx];el.style.animation='none';void el.offsetWidth;el.style.animation='';
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<=idx));
-  if(idx===reasons.length-1){$('hint').classList.add('hide');$('toEnd').classList.remove('hide');}}
-$('card').addEventListener('click',nextReason);
-for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>{show(b.dataset.go);
-  if(b.dataset.go==='reasons'&&idx<0)nextReason();
-  if(b.dataset.go==='finale')for(let i=0;i<60;i++)addHeart(W/2,H/2.4,true);});
-$('again').addEventListener('click',()=>{opened=false;idx=-1;$('env').classList.remove('open');$('hint').classList.remove('hide');$('toEnd').classList.add('hide');show('intro');});
+  if(idx===reasons.length-1){$('hint').classList.add('hide');$('toScratch').classList.remove('hide');}}
+$('card').addEventListener('click',()=>{nextReason();burstAt($('card'),8);});
+
+/* scratch card */
+let scInit=false,done=false;
+function initScratch(){if(scInit)return;scInit=true;const c=$('sc'),g=c.getContext('2d'),box=$('scr');
+  const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;g.scale(d,d);
+  const gr=g.createLinearGradient(0,0,r.width,r.height);gr.addColorStop(0,'#f6dc98');gr.addColorStop(.5,'#d9a948');gr.addColorStop(1,'#f3d58f');
+  g.fillStyle=gr;g.fillRect(0,0,r.width,r.height);
+  g.fillStyle='rgba(107,26,46,.85)';g.textAlign='center';g.font='italic 600 24px "Cormorant Garamond",serif';g.fillText('Yahan scratch karo',r.width/2,r.height/2-6);
+  g.font='40px "Great Vibes",cursive';g.fillText('♥',r.width/2,r.height/2+40);
+  g.globalCompositeOperation='destination-out';g.lineCap='round';g.lineJoin='round';g.lineWidth=46;
+  let down=false,last=null,moves=0;
+  const pos=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top];};
+  c.addEventListener('pointerdown',e=>{down=true;last=pos(e);c.setPointerCapture(e.pointerId);});
+  c.addEventListener('pointermove',e=>{if(!down||done)return;const p=pos(e);g.beginPath();g.moveTo(...last);g.lineTo(...p);g.stroke();last=p;if(++moves%12===0)check();});
+  c.addEventListener('pointerup',()=>{down=false;check();});
+  function check(){const im=g.getImageData(0,0,c.width,c.height).data;let clear=0,n=0;for(let i=3;i<im.length;i+=64){n++;if(im[i]===0)clear++;}
+    if(clear/n>.5&&!done){done=true;c.style.opacity=0;setTimeout(()=>c.remove(),1000);burstAt(box,60);$('toAsk').classList.remove('hide');}}}
+
+/* the question, with a shy "Nahi" button */
+const noTxt=['Soch lo…','Pakka?','Dobara socho','Itna bhi kya sochna','Ab to haan bol do'];let noI=0;
+function dodge(e){if(e)e.preventDefault();const a=$('arena').getBoundingClientRect(),b=$('no');
+  if(noI>=noTxt.length){b.textContent='Haan bhi ♥';b.onclick=yes;return;}
+  b.textContent=noTxt[noI];$('askMsg').textContent=['Ye button kaam nahi karta 🙂','Galat jawab…','Koshish achi thi','Jawab to ek hi hai',''][noI]||'';noI++;
+  const y=$('yes'),yl=y.offsetLeft,yr=yl+y.offsetWidth,bw=b.offsetWidth;let L,T,k=0;
+  do{L=Math.random()*(a.width-bw);T=24+Math.random()*(a.height-48);k++;}while(k<40&&L<yr+12&&L+bw>yl-12&&Math.abs(T-a.height/2)<60);
+  b.style.right='auto';b.style.left=L+'px';b.style.top=T+'px';}
+$('no').addEventListener('pointerdown',dodge);$('no').addEventListener('mouseenter',()=>dodge());
+function yes(){show('finale');buildMosaic();fwOn=true;for(let i=0;i<5;i++)setTimeout(()=>firework(W*(.2+Math.random()*.6),H*(.15+Math.random()*.3)),i*350);setTimeout(()=>fwOn=false,14000);}
+$('yes').addEventListener('click',yes);
+
+/* heart made of photos */
+function buildMosaic(){const m=$('mosaic'),C=11,R=9;let html='',k=0;
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=(c-5)/4.6,y=(4.2-r)/4.1;const v=(x*x+y*y-1)**3-x*x*y**3;
+    html+=v<=0?`<i style="background-image:url(photos/${(k++%7)+1}.jpg)"></i>`:'<b></b>';}
+  m.innerHTML=html;m.classList.remove('beat');const tiles=[...m.querySelectorAll('i')].sort(()=>Math.random()-.5);
+  tiles.forEach((tl,i)=>setTimeout(()=>tl.classList.add('on'),still?0:200+i*45));setTimeout(()=>m.classList.add('beat'),still?0:400+tiles.length*45);}
+
+/* counter */
+const wed=new Date(2025,11,5,0,0,0);
+function tick(){let s=Math.max(0,Math.floor((Date.now()-wed)/1000));$('cd').textContent=Math.floor(s/86400);s%=86400;$('ch').textContent=Math.floor(s/3600);s%=3600;$('cm').textContent=Math.floor(s/60);$('cs').textContent=s%60;}
+tick();setInterval(tick,1000);
+
+$('again').addEventListener('click',()=>{opened=false;idx=-1;noI=0;fwOn=false;$('env').classList.remove('open');$('hint').classList.remove('hide');$('toScratch').classList.add('hide');
+  const n=$('no');n.textContent='Nahi';n.style.left='';n.style.top='';n.style.right='';n.onclick=null;$('askMsg').textContent='';show('envS');});
 }
 </script>
 </body>
